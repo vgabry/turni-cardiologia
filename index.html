@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Turni Cardiologia</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ============ BLOCCO MULTI-TAB ============ -->
+    <div id="tabBlockOverlay" class="tab-block-overlay hidden">
+        <div class="tab-block-box">
+            <div class="tab-block-icon">⚠️</div>
+            <p class="tab-block-msg">
+                L'applicazione Turni Cardiologia è già aperta in un'altra scheda del browser.<br>
+                Chiudere l'altra scheda per poter continuare.
+            </p>
+        </div>
+    </div>
+    <!-- ========================================== -->
+
+
+    <div id="loginPage" class="container mt-5" style="max-width: 400px;">
+        <div class="card shadow p-4 border-primary">
+
+    <!-- Logo applicazione -->
+    <div class="text-center mb-3">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" 
+             alt="Logo Turni Cardiologia"
+             class="logo-login">
+    </div>
+
+    <h3 class="text-center text-primary mb-4">Login Reparto</h3>
+
+            <form onsubmit="doLogin(); return false;">
+                <div class="mb-3">
+                    <label>Utente</label>
+                    <input type="text" id="username" class="form-control" required autofocus>
+                </div>
+
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Accedi</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="dashboardPage" class="container-fluid py-3 hidden">
+        <div class="d-flex justify-content-between align-items-center mb-3 bg-white p-3 rounded shadow-sm no-print">
+            <h4 class="m-0 text-primary">Turni di Cardiologia</h4>
+
+            <div>
+                <span class="me-3 fw-bold text-secondary" id="userDisplay"></span>
+                <button onclick="stampaPDF()" class="btn btn-outline-secondary btn-sm me-2">🖨️ Stampa PDF</button>
+                <button onclick="esportaCSV()" class="btn btn-success btn-sm me-2">📊 Export CSV</button>
+                <button onclick="logout()" class="btn btn-danger btn-sm">Esci</button>
+            </div>
+        </div>
+
+        <div class="row mb-3 no-print">
+            <div class="col-md-3">
+                <select id="selectMese" class="form-select border-primary fw-bold" onchange="renderCalendario()"></select>
+            </div>
+
+            <div class="col-md-2" id="adminControls">
+                <button class="btn btn-primary w-100" onclick="apriModale()">+ Nuovo Turno</button>
+            </div>
+        </div>
+
+        <div id="calendarGrid" class="calendar-container shadow-sm"></div>
+    </div>
+
+
+    <div class="modal fade no-print" id="turnoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Gestione Turno</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label>Data</label>
+                        <input type="date" id="mDate" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Dipendente</label>
+                        <select id="mUser" class="form-select"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Turno</label>
+                        <select id="mShift" class="form-select">
+                            <option value="Mattina">Mattina</option>
+                            <option value="Pomeriggio">Pomeriggio</option>
+                            <option value="Notte">Notte</option>
+                           <option value="Reperibilità">Reperibilità</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-between">
+                    <button id="btnDelete" class="btn btn-danger hidden" onclick="eliminaTurno()">Elimina</button>
+                    <button class="btn btn-primary" onclick="salvaTurno()">Salva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

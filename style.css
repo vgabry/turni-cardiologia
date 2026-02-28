@@ -1,0 +1,122 @@
+body {
+    background:#f4f6f9;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+.hidden { display:none !important; }
+
+/* calendario */
+.calendar-container {
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    background:#ccc;
+    border:1px solid #999;
+    gap:1px;
+}
+
+.cal-header {
+    background:#004a99;
+    color:#fff;
+    text-align:center;
+    padding:8px;
+    font-weight:bold;
+}
+
+.cal-day {
+    background:#fff;
+    min-height:120px;
+    padding:4px;
+    display:flex;
+    flex-direction:column;
+}
+
+.day-num {
+    font-weight:bold;
+    margin-bottom:5px;
+    color:#555;
+}
+
+/* badge turni */
+.shift-badge {
+    margin-bottom:3px;
+    padding:3px;
+    border-radius:4px;
+    font-size:.8rem;
+    cursor:pointer;
+    border:1px solid rgba(0,0,0,.1);
+}
+
+.shift-badge:hover {
+    opacity:.8;
+}
+
+/* blocco multi-tab */
+.tab-block-overlay {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#e8edf2;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.tab-block-box {
+    background:#fffbe6;
+    border:2px solid #c0c0c0;
+    border-radius:6px;
+    padding:30px 40px;
+    max-width:520px;
+    box-shadow:2px 2px 8px rgba(0,0,0,.15);
+    text-align:left;
+}
+
+.tab-block-icon {
+    font-size:2rem;
+    margin-bottom:12px;
+}
+
+.tab-block-msg {
+    font-size:.95rem;
+    color:#333;
+    line-height:1.6;
+    margin:0;
+}
+
+/* logo login */
+.logo-login {
+    width: 220px;
+    height: auto;
+}
+
+/* stampa */
+@media print {
+    .no-print,
+    button,
+    select,
+    .modal,
+    .tab-block-overlay {
+        display:none !important;
+    }
+
+    body,
+    .calendar-container {
+        background:#fff;
+        border:none;
+    }
+
+    .cal-day {
+        border:1px solid #ddd;
+        min-height:100px;
+        page-break-inside:avoid;
+    }
+
+    .cal-header {
+        background:#eee !important;
+        color:#000;
+        border:1px solid #ddd;
+    }
+}
